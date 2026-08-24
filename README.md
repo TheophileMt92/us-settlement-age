@@ -6,7 +6,7 @@ Two centuries of American settlement, animated from a single raster.
 
 HISDAC-US records, for every 250 m cell of the conterminous United States, the
 year its first structure appears in the property record. The dataset is
-*cumulative* — a cell becomes built and stays built — so the entire 1810–2020
+*cumulative* - a cell becomes built and stays built - so the entire 1810–2020
 animation comes from one layer and a moving threshold, rather than from 43
 separate rasters.
 
@@ -24,7 +24,7 @@ Download the **Historical settlement year built layer for the U.S. 1810–2020,
 Version II** from the HISDAC-US dataverse
 ([doi:10.7910/DVN/HHFM5E](https://doi.org/10.7910/DVN/HHFM5E)) and unpack it to
 `dataverse-files/v2/`, so that `dataverse-files/v2/FBUY.tif` exists. The source
-data is not committed here — it is ~350 MB and available from the DOI.
+data is not committed here - it is ~350 MB and available from the DOI.
 
 ```r
 install.packages(c("terra", "here", "sf", "rnaturalearth", "av"))
@@ -46,7 +46,7 @@ of development.
 **Absence means "no record", not always "no buildings".** Dates come from
 property assessment archives, and coverage varies by jurisdiction. In Version I
 of this dataset, 20.8% of built-up cells carried no build year at all, and the
-gaps followed state lines rather than settlement history — Vermont was 99.9%
+gaps followed state lines rather than settlement history - Vermont was 99.9%
 undated, Wisconsin 91.8%, against 2.4% in Tennessee. Version II adds Parcel
 Atlas and BuildZero alongside ZTRAX to fill those gaps, and moves undated cells
 into a separate `NobuiltYear.tif` layer rather than encoding them as a sentinel
@@ -57,7 +57,7 @@ treating as missing records until shown otherwise.
 
 Ahn, Y., Leyk, S., Uhl, J. H. & McShane, C. M. (2023). *Gridded Settlement Data
 for the Conterminous United States Over 200 Years*. Harvard Dataverse.
-[doi:10.7910/DVN/HHFM5E](https://doi.org/10.7910/DVN/HHFM5E) — CC BY 4.0.
+[doi:10.7910/DVN/HHFM5E](https://doi.org/10.7910/DVN/HHFM5E) - CC BY 4.0.
 Derived from Zillow ZTRAX, Parcel Atlas and BuildZero Open City Model.
 
 Described in Ahn et al. (2024), *An Integrated Multi-Source Dataset for

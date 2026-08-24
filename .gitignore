@@ -1,0 +1,26 @@
+# ── Source data ────────────────────────────────────────────────
+# ~350 MB of rasters and archives. Not ours to redistribute, and
+# reproducible from the DOI in the README. Individual files here
+# (FBUY.tif 40 MB, NobuiltYear.tif 45 MB, the .tar.gz archives up
+# to 82 MB) would also bloat the history on every re-download.
+dataverse-files/
+
+# ── Quarto ─────────────────────────────────────────────────────
+.quarto/
+/*_files/
+/.luarc.json
+
+# ── R ──────────────────────────────────────────────────────────
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj.user
+
+# ── macOS ──────────────────────────────────────────────────────
+.DS_Store
+
+# ── Not ignored, deliberately ──────────────────────────────────
+# index.html      the rendered report (embed-resources: true, so
+#                 it is one self-contained file — needed for Pages)
+# settlement.mp4  the animation, and the point of the repository

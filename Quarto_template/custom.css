@@ -1,0 +1,373 @@
+/* =============================================================
+   Théophile Mouton — Quarto Ember Theme
+   Palette taken from the settlement map: near-black ground,
+   ember through amber to cream.
+   Usage: add `css: Quarto_template/custom.css` to your YAML.
+
+   Class names (.ocean-header, .ocean-footer, .wave-top) are kept
+   from the ocean theme so header.html and footer.html need no
+   edits. They are misnomers now; rename in all three files
+   together if it bothers you.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;600&family=Source+Code+Pro:wght@400&display=swap');
+
+/* ── Colour tokens ──────────────────────────────────────────────
+   The five ramp steps are the exact colours the map uses, so a
+   reader moving between the figure and the prose sees one system.
+   Only --ember-mid and darker are used for text: --amber on white
+   is 2.2:1, fine as a fill, unreadable as type.               */
+:root {
+  --ink-deep:      #10131A;   /* map background */
+  --ink-land:      #1B2130;   /* map land silhouette */
+  --ember-dark:    #7A2E0B;
+  --ember-mid:     #C2410C;   /* ramp: first built 1810 */
+  --ember:         #DB6A16;
+  --amber:         #E9A23B;
+  --amber-light:   #F9DFAB;
+  --cream:         #FFF3DC;   /* ramp: 2020 */
+  --paper:         #FDFAF6;
+  --paper-warm:    #FBF5EC;
+
+  --text-primary:  #1A1512;
+  --text-secondary:#5E534A;
+  --accent:        #C2410C;
+  --rule:          rgba(194, 65, 12, 0.22);
+
+  --header-height: 200px;
+  --footer-height: 110px;
+  --content-width: 100%;
+  --wide-width:    1150px;
+}
+
+/* ── Base typography ────────────────────────────────────────── */
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text-primary);
+  background: #ffffff;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--ink-deep);
+  font-weight: 600;
+  margin-top: 2rem;
+  line-height: 1.25;
+}
+
+h1 { font-size: 2.2rem; border-bottom: 2px solid var(--rule); padding-bottom: .5rem; }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.3rem; color: var(--ember-dark); }
+h4 { font-size: 1.1rem; color: var(--text-secondary); }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+p { margin: 0 0 1.1rem; }
+
+code, pre {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.88em;
+}
+
+/* Inline code: warm tint, not the blue-grey default */
+:not(pre) > code {
+  background: var(--paper-warm);
+  color: var(--ember-dark);
+  padding: .1em .35em;
+  border-radius: 3px;
+}
+
+/* ── Main content area ──────────────────────────────────────────
+   With `theme: none`, Quarto emits no wrapper element: headings,
+   paragraphs and cells are direct children of <body>.          */
+body > *:not(.ocean-header):not(.ocean-footer) {
+  max-width: var(--content-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  box-sizing: border-box;
+}
+
+body > div.cell { max-width: var(--wide-width); }
+
+body > header#title-block-header { padding-top: 2.5rem; }
+body > *:last-of-type:not(.ocean-footer) { margin-bottom: 2.5rem; }
+
+/* ── Header ─────────────────────────────────────────────────────
+   The gradient runs the same direction as the map's colour ramp:
+   near-black through ember to amber.                           */
+.ocean-header {
+  width: 100%;
+  height: var(--header-height);
+  background: linear-gradient(
+    160deg,
+    var(--ink-deep)   0%,
+    var(--ink-land)  22%,
+    var(--ember-dark) 55%,
+    var(--ember-mid)  82%,
+    var(--amber)     100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.ocean-header-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.ocean-header-overlay .wave-top {
+  width: 100%;
+  height: 80px;
+  position: absolute;
+  bottom: 0;
+}
+
+.ocean-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 243, 220, 0.00) 0px,
+    rgba(255, 243, 220, 0.035) 2px,
+    rgba(255, 243, 220, 0.00) 4px
+  );
+  animation: shimmer 8s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-4px); }
+  100% { transform: translateX(4px); }
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.ocean-footer {
+  width: 100%;
+  background: linear-gradient(
+    160deg,
+    var(--ink-deep)   0%,
+    var(--ember-dark) 60%,
+    var(--ember-mid) 100%
+  );
+  color: rgba(255, 243, 220, 0.9);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  position: relative;
+  margin-top: 3rem;
+}
+
+.ocean-footer-waves { width: 100%; height: 60px; overflow: hidden; line-height: 0; }
+.ocean-footer-waves svg { width: 100%; height: 60px; }
+
+.ocean-footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: .9rem 2.5rem 1.2rem;
+  flex-wrap: wrap;
+}
+
+.footer-left { display: flex; align-items: center; gap: .4rem; flex: 0 0 auto; }
+
+.footer-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+
+.footer-sep  { color: rgba(255, 243, 220, 0.4); }
+.footer-role { color: rgba(255, 243, 220, 0.7); font-weight: 300; }
+
+.footer-center {
+  text-align: center;
+  flex: 1 1 auto;
+  color: rgba(255, 243, 220, 0.75);
+  line-height: 1.5;
+}
+
+.footer-institution { font-weight: 600; color: rgba(255, 243, 220, 0.9); font-size: 12.5px; }
+.footer-program     { font-size: 11.5px; color: rgba(255, 243, 220, 0.55); }
+
+.footer-right { text-align: right; flex: 0 0 auto; line-height: 1.6; }
+
+.footer-link {
+  color: var(--amber-light);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.footer-link:hover { text-decoration: underline; color: var(--cream); }
+
+.footer-datasphere { color: rgba(255, 243, 220, 0.5); font-size: 11.5px; font-style: italic; }
+
+/* ── Tables ─────────────────────────────────────────────────── */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  font-size: 0.9em;
+}
+
+thead { background: var(--ink-deep); color: var(--cream); }
+
+thead th {
+  padding: .6rem 1rem;
+  text-align: left;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 0.85em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+tbody tr:nth-child(even) { background: var(--paper-warm); }
+tbody tr:hover           { background: var(--amber-light); transition: background 0.15s; }
+
+tbody td {
+  padding: .5rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--text-primary);
+}
+
+/* ── Code blocks ────────────────────────────────────────────── */
+pre {
+  background: var(--paper-warm);
+  border-left: 3px solid var(--ember);
+  border-radius: 0 4px 4px 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+/* ── Callout / blockquote ───────────────────────────────────── */
+blockquote {
+  border-left: 3px solid var(--amber);
+  margin: 1.5rem 0;
+  padding: .5rem 1.25rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  background: var(--paper);
+}
+
+/* ── Figure captions ────────────────────────────────────────── */
+figcaption, .figure-caption {
+  font-size: 0.85em;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: .4rem;
+}
+
+/* ── Title block ────────────────────────────────────────────── */
+#title-block-header h1.title { margin-top: 0; margin-bottom: .3rem; }
+#title-block-header .subtitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  margin-bottom: .8rem;
+}
+#title-block-header .author,
+#title-block-header .date {
+  color: var(--text-secondary);
+  font-size: 0.92em;
+  margin: 0;
+}
+
+/* ── Table of contents ──────────────────────────────────────── */
+nav#TOC {
+  border-left: 3px solid var(--rule);
+  background: var(--paper);
+  padding-top: .9rem;
+  padding-bottom: .9rem;
+  margin-bottom: 2.5rem;
+}
+nav#TOC h2 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 .5rem;
+}
+nav#TOC ul { margin: 0; padding-left: 1.1rem; }
+nav#TOC li { margin: .15rem 0; }
+nav#TOC a { color: var(--text-secondary); font-size: 0.92em; }
+nav#TOC a:hover { color: var(--accent); }
+
+/* ── Folded code ────────────────────────────────────────────────
+   The summary carries each chunk's technical description, set per
+   chunk with `#| code-summary:`, so it needs to read as a label
+   rather than a button.                                        */
+details.code-fold {
+  margin: 0 0 1.3rem;
+  border-left: 3px solid var(--amber);
+  background: var(--paper);
+  border-radius: 0 4px 4px 0;
+}
+details.code-fold > summary {
+  cursor: pointer;
+  padding: .45rem .85rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--ember-dark);
+  list-style: none;
+  user-select: none;
+}
+details.code-fold > summary::-webkit-details-marker { display: none; }
+details.code-fold > summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: .5rem;
+  transition: transform .15s ease;
+}
+details.code-fold[open] > summary::before { transform: rotate(90deg); }
+details.code-fold > summary:hover { color: var(--ember-mid); }
+
+details.code-fold pre {
+  margin: 0;
+  border-left: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ── Embedded widgets ───────────────────────────────────────── */
+.leaflet-container { height: 480px !important; margin: 1.5rem 0; border-radius: 4px; }
+
+.plotly.html-widget,
+.reactable,
+img,
+figure img { max-width: 100%; height: auto; }
+
+/* Figures sit on the map's own ground, so a dark map has no seam */
+.cell-output-display img { border-radius: 4px; }
+
+/* ── Print ──────────────────────────────────────────────────── */
+@media print {
+  .ocean-header, .ocean-footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 11pt; }
+  h1 { font-size: 1.8rem; }
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  body > *:not(.ocean-header):not(.ocean-footer) {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .ocean-footer-content { flex-direction: column; text-align: center; gap: .75rem; }
+  .footer-right { text-align: center; }
+  :root { --header-height: 140px; }
+  table { font-size: 0.8em; }
+  thead th, tbody td { padding: .4rem .5rem; }
+}
